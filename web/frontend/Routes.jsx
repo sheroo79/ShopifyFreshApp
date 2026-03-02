@@ -20,12 +20,13 @@ export default function Routes({ pages }) {
     <Route key={path} path={path} element={<Component />} />
   ));
 
-  const NotFound = routes.find(({ path }) => path === "/notFound").component;
+  const notFoundRoute = routes.find(({ path }) => path === "/notFound");
+  const NotFound = notFoundRoute?.component;
 
   return (
     <ReactRouterRoutes>
       {routeComponents}
-      <Route path="*" element={<NotFound />} />
+      <Route path="*" element={NotFound ? <NotFound /> : <div>Not found</div>} />
     </ReactRouterRoutes>
   );
 }
